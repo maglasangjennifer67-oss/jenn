@@ -61,7 +61,7 @@ require_once __DIR__ . '/includes/header.php';
 <?php if ($complaint): ?>
     <?php
     $status = $complaint['status'];
-    // Determine stepper state
+    
     $isPending    = in_array($status, ['Pending', 'In Progress', 'Resolved', 'Closed']);
     $isInProgress = in_array($status, ['In Progress', 'Resolved', 'Closed']);
     $isResolved   = in_array($status, ['Resolved', 'Closed']);
