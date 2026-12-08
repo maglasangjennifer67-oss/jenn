@@ -1,7 +1,5 @@
 <?php
-/**
- * Export Complaints to CSV File
- */
+
 require_once __DIR__ . '/config/database.php';
 
 try {
@@ -11,16 +9,16 @@ try {
 
     $filename = "complaints_export_" . date('Ymd_His') . ".csv";
 
-    // Set headers for download
+    
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename=' . $filename);
 
     $output = fopen('php://output', 'w');
 
-    // Add BOM for Microsoft Excel UTF-8 compatibility
+    
     fprintf($output, chr(0xEF).chr(0xBB).chr(0xBF));
 
-    // CSV Column Headers
+    
     fputcsv($output, [
         'ID',
         'Tracking Code',
