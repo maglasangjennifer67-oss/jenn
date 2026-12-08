@@ -4,7 +4,7 @@
  */
 require_once __DIR__ . '/config/database.php';
 
-// Only allow deletion via POST for security
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: manage-complaints.php');
     exit;
@@ -21,7 +21,7 @@ if ($id <= 0) {
 try {
     $pdo = getDbConnection();
 
-    // Fetch tracking code for the confirmation message
+    
     $fetchStmt = $pdo->prepare("SELECT tracking_code FROM complaints WHERE id = ?");
     $fetchStmt->execute([$id]);
     $complaint = $fetchStmt->fetch();
