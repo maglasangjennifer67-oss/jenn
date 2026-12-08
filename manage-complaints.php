@@ -4,12 +4,11 @@ require_once __DIR__ . '/config/database.php';
 
 $pdo = getDbConnection();
 
-// Filters & Search handling
 $searchKeyword = trim($_GET['search'] ?? '');
 $filterStatus  = trim($_GET['status'] ?? '');
 $filterCat     = trim($_GET['category'] ?? '');
 
-// Base query
+
 $sql = "SELECT * FROM complaints WHERE 1=1";
 $params = [];
 
@@ -37,7 +36,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $complaints = $stmt->fetchAll();
 
-// Get unique categories for dropdown filter
+
 try {
     $catListStmt = $pdo->query("SELECT DISTINCT category FROM complaints WHERE category IS NOT NULL AND category != '' ORDER BY category ASC");
     $existingCategories = $catListStmt->fetchAll(PDO::FETCH_COLUMN);
@@ -45,7 +44,7 @@ try {
     $existingCategories = [];
 }
 
-// Stats for quick pill badges
+
 $statStmt = $pdo->query("SELECT 
     COUNT(*) AS total,
     SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) AS pending,
