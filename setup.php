@@ -1,8 +1,5 @@
 ﻿<?php
-/**
- * 1-Click Automated Auto-Installer for ResolveX (OCMS)
- * Online Complaint Management System - InfinityFree & Local Deployer
- */
+
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
@@ -29,7 +26,7 @@ foreach ($bundle as $relPath => $base64) {
     }
 }
 
-// Automatically execute schema if DB credentials work
+
 $dbStatus = "";
 $dbOk = false;
 try {
