@@ -11,7 +11,7 @@ if ($id <= 0) {
     exit;
 }
 
-// Fetch existing complaint
+
 try {
     $stmt = $pdo->prepare("SELECT * FROM complaints WHERE id = ? LIMIT 1");
     $stmt->execute([$id]);
@@ -28,7 +28,7 @@ try {
     exit;
 }
 
-// Fetch categories from DB
+
 try {
     $catStmt = $pdo->query("SELECT name FROM categories ORDER BY name ASC");
     $categories = $catStmt->fetchAll(PDO::FETCH_COLUMN);
@@ -38,7 +38,7 @@ try {
 
 $errors = [];
 
-// Handle UPDATE Operation
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $complainant_name = trim($_POST['complainant_name'] ?? '');
     $email            = trim($_POST['email'] ?? '');
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status           = trim($_POST['status'] ?? 'Pending');
     $admin_remarks    = trim($_POST['admin_remarks'] ?? '');
 
-    // Validation
+    
     if (empty($complainant_name) || strlen($complainant_name) < 2) {
         $errors[] = "Complainant name cannot be empty.";
     }
