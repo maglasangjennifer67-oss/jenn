@@ -1,5 +1,5 @@
 <?php
-// Display errors for debugging
+
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -7,15 +7,15 @@ error_reporting(E_ALL);
 $pageTitle = "Home";
 require_once __DIR__ . '/config/database.php';
 
-// Fetch quick live statistics from database
+
 try {
     $pdo = getDbConnection();
     
-    // Total count
+    
     $stmt = $pdo->query("SELECT COUNT(*) AS total FROM complaints");
     $totalCount = (int)$stmt->fetch()['total'];
 
-    // Status breakdown
+    
     $stmt = $pdo->query("SELECT status, COUNT(*) as count FROM complaints GROUP BY status");
     $stats = [
         'Pending' => 0,
@@ -27,7 +27,7 @@ try {
         $stats[$row['status']] = (int)$row['count'];
     }
 
-    // Recent 5 complaints for display
+    
     $stmt = $pdo->query("SELECT tracking_code, subject, category, priority, status, created_at FROM complaints ORDER BY id DESC LIMIT 5");
     $recentComplaints = $stmt->fetchAll();
 } catch (Exception $e) {
