@@ -6,7 +6,7 @@ $pdo = getDbConnection();
 $errors = [];
 $successTrackingCode = null;
 
-// Pre-fill form values in case of validation errors
+
 $formData = [
     'complainant_name' => '',
     'email'            => '',
@@ -17,12 +17,12 @@ $formData = [
     'description'      => ''
 ];
 
-// Fetch categories from DB
+
 try {
     $catStmt = $pdo->query("SELECT name FROM categories ORDER BY name ASC");
     $categories = $catStmt->fetchAll(PDO::FETCH_COLUMN);
 } catch (Exception $e) {
-    // Fallback list if table not yet seeded
+    
     $categories = [
         'Technical Support',
         'Billing & Payments',
@@ -33,7 +33,7 @@ try {
     ];
 }
 
-// Handle Form Submission (CREATE Operation)
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formData['complainant_name'] = trim($_POST['complainant_name'] ?? '');
     $formData['email']            = trim($_POST['email'] ?? '');
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formData['subject']          = trim($_POST['subject'] ?? '');
     $formData['description']      = trim($_POST['description'] ?? '');
 
-    // Server-side Validation
+    
     if (empty($formData['complainant_name']) || strlen($formData['complainant_name']) < 2) {
         $errors[] = "Please provide your valid full name.";
     }
@@ -73,10 +73,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = "Please provide a detailed description of the incident (at least 15 characters).";
     }
 
-    // If validation passed, perform DB INSERT
+    
     if (empty($errors)) {
         try {
-            // Generate unique tracking code and verify uniqueness
+            
             $trackingCode = generateTrackingCode();
             $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM complaints WHERE tracking_code = ?");
             $checkStmt->execute([$trackingCode]);
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $checkStmt->execute([$trackingCode]);
             }
 
-            // Prepared INSERT statement
+            
             $insertSql = "INSERT INTO complaints 
                 (tracking_code, complainant_name, email, phone, category, priority, subject, description, status) 
                 VALUES 
@@ -106,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $successTrackingCode = $trackingCode;
             setFlash('success', "Your complaint has been successfully registered! Tracking Reference: <strong>{$trackingCode}</strong>");
 
-            // Reset form data on success
+            
             $formData = [
                 'complainant_name' => '',
                 'email'            => '',
